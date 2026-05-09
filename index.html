@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>認知特性セルフチェック</title>
+    <link rel="stylesheet" href="style.css">
+  </head>
+  <body>
+    <main class="app-shell">
+      <section class="hero" id="intro">
+        <div class="hero-copy">
+          <p class="eyebrow">本田式の6分類を参考にした非公式チェック</p>
+          <h1>認知特性セルフチェック</h1>
+          <p>
+            見る、読む、聞く。情報の受け取り方と覚え方の傾向を、40問でさっと確認します。
+            公式テストの代替ではなく、自分に合う学び方を考えるためのセルフチェックです。
+          </p>
+        </div>
+        <div class="hero-actions">
+          <button class="primary-button" id="startButton">チェックを始める</button>
+          <button class="ghost-button" id="showTypesButton">6タイプを見る</button>
+        </div>
+      </section>
+
+      <section class="panel type-panel" id="typesPanel" aria-label="6つの認知特性タイプ">
+        <div class="section-heading">
+          <p class="eyebrow">6 Types</p>
+          <h2>6つのタイプ</h2>
+        </div>
+        <div class="type-grid" id="typeGrid"></div>
+      </section>
+
+      <section class="quiz-card" id="quizCard" hidden>
+        <div class="quiz-top">
+          <button class="icon-button" id="backButton" aria-label="前の質問へ">‹</button>
+          <div class="progress-wrap" aria-live="polite">
+            <span id="progressText">1 / 40</span>
+            <div class="progress-track">
+              <div class="progress-bar" id="progressBar"></div>
+            </div>
+          </div>
+          <button class="icon-button" id="resetButton" aria-label="回答をリセット">↺</button>
+        </div>
+
+        <article class="question-box">
+          <p class="question-tag" id="questionTag">質問</p>
+          <h2 id="questionText"></h2>
+        </article>
+
+        <div class="answer-stack" id="answerStack" role="radiogroup" aria-label="回答"></div>
+
+        <div class="quiz-bottom">
+          <button class="ghost-button" id="nextButton">次へ</button>
+          <button class="primary-button" id="resultButton" hidden>結果を見る</button>
+        </div>
+      </section>
+
+      <section class="result-view" id="resultView" hidden>
+        <div class="result-hero">
+          <p class="eyebrow">Result</p>
+          <h2 id="resultTitle"></h2>
+          <p id="resultLead"></p>
+        </div>
+
+        <div class="score-list" id="scoreList"></div>
+
+        <div class="panel advice-panel">
+          <h2>使い方のヒント</h2>
+          <p id="adviceText"></p>
+        </div>
+
+        <div class="source-note">
+          <p>
+            参考情報: 本田式認知特性研究所の公開説明では、認知特性は視覚優位・言語優位・聴覚優位の3分類を、
+            さらに2つずつ分けた6タイプとして説明されています。公式の「本田40式チェック」は40問で6タイプを示すものです。
+          </p>
+          <p>
+            このアプリの設問と採点は、公開説明をもとに新規作成した非公式版です。診断・医療・教育評価としては使わず、
+            本格的な判定は公式チェックや専門家の助言を利用してください。
+          </p>
+        </div>
+
+        <div class="hero-actions">
+          <button class="primary-button" id="retakeButton">もう一度チェック</button>
+          <button class="ghost-button" id="editButton">回答を見直す</button>
+        </div>
+      </section>
+    </main>
+
+    <script src="app.js"></script>
+  </body>
+</html>
